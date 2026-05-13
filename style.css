@@ -17,6 +17,21 @@ body {
     color: #333;
 }
 
+/* Estilos básicos del botón hamburguesa (oculto por defecto) */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    margin: 4px 0;
+    transition: 0.4s;
+}
+
 /* Navbar */
 .navbar {
     display: flex;
@@ -143,4 +158,31 @@ footer {
     color: white;
     text-align: center;
     padding: 20px;
+}
+
+/* Media Query para Tablets y Celulares */
+@media screen and (max-width: 768px) {
+    .menu-toggle {
+        display: flex; /* Aparece el icono */
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 60px;
+        right: -100%; /* Oculto fuera de pantalla */
+        flex-direction: column;
+        background: var(--primary-color);
+        width: 100%;
+        text-align: center;
+        transition: 0.5s;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .nav-links.active {
+        right: 0; /* Desliza hacia adentro */
+    }
+
+    .nav-links li {
+        margin: 20px 0;
+    }
 }

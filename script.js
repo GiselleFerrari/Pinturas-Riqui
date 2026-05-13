@@ -29,6 +29,24 @@ function updateSlider() {
     slider.style.transform = `translateX(${offset}%)`;
 }
 
+const menu = document.querySelector('#mobile-menu');
+const menuLinks = document.querySelector('.nav-links');
+
+// Función para abrir/cerrar el menú
+menu.addEventListener('click', function() {
+    menuLinks.classList.toggle('active');
+    
+    // Animación opcional para el icono (opcional)
+    menu.classList.toggle('is-active');
+});
+
+// Cerrar el menú automáticamente al hacer clic en un enlace
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        menuLinks.classList.remove('active');
+    });
+});
+
 // Configura el intervalo de tiempo (5000ms = 5 segundos)
 setInterval(nextSlide, 5000);
 
